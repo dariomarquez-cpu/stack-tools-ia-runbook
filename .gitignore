@@ -1,0 +1,31 @@
+# Entorno y secretos
+.env
+.env.*
+*.local
+
+# Claves de API (nunca versionar)
+*.key
+*.pem
+
+# Configuración local de herramientas
+caveman.json
+.caveman.json
+opencode.json.headroom-backup
+opencode.json.headroom-managed.json
+
+# Logs y temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+.vscode/
+*.swp
+
+# Builds y dependencias
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
