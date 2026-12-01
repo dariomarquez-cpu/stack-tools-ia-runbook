@@ -682,14 +682,14 @@ OpenSpec 1.x son `/opsx-propose`, `/opsx-apply`, `/opsx-archive`,
 | Explorar | `/opsx-explore` | `/openspec-explore` | Analiza el código, sin modificarlo |
 | Proponer | `/opsx-propose <idea>` | `/openspec-propose <idea>` | Crea `proposal.md`, `specs/`, `design.md`, `tasks.md` |
 | Aplicar | `/opsx-apply` | `/openspec-apply-change` | Implementa las tareas del plan |
-| Verificar | `openspec validate <cambio>` (estructura) o `/opsx-verify` (contraste, perfil ampliado) | `/openspec-verify-change` (perfil ampliado) | Valida estructura, formato y contraste con escenarios |
+| Verificar | `openspec validate <cambio>` (estructura) o `/opsx-verify` (contraste, requiere perfil ampliado) | `/openspec-verify-change` (perfil ampliado) | Valida estructura, formato y contraste con escenarios |
 | Sincronizar specs | `/opsx-sync` | — (lo hace el archive) | Fusiona los delta specs en `openspec/specs/` sin archivar |
 | Archivar | `/opsx-archive` | `/openspec-archive-change` | Mueve el cambio a `changes/archive/` y fusiona deltas |
 
 `/opsx-sync` **no verifica**: solo sincroniza delta specs con las specs
-principales. `openspec validate` valida estructura y formato;
-`/opsx-verify` contrasta el código con los escenarios. La skill `verify`
-se habilita con `openspec config profile` + `openspec update`.
+principales. `openspec validate` valida estructura y formato, pero no
+contrasta el código con los escenarios. Para eso existe `/opsx-verify`,
+que **no viene en el perfil por defecto**: hay que habilitarlo (ver 7.6).
 
 Regla de oro: **ningún cambio de código sin `proposal` aprobado por un
 humano**. El agente propone, la persona decide.
@@ -706,7 +706,66 @@ openspec config profile           # perfiles de workflow
 openspec update                   # refrescar skills del agente
 ```
 
-### 7.5 Desinstalar
+### 7.5 Habilitar `/opsx-verify` (perfil ampliado)
+
+El perfil `core` instala seis comandos: `explore`, `propose`, `apply`,
+`update`, `sync` y `archive`. **`verify` no está incluido.** No hace falta
+crear el comando a mano: OpenSpec lo trae, pero hay que activarlo.
+
+Opción interactiva (requiere TTY):
+
+```bash
+openspec config profile
+```
+
+Marcá `verify` en la lista (podés sumar `new`, `continue`, `ff`,
+`bulk-archive`, `onboard`); el perfil pasa a `custom`. Después, dentro del
+proyecto:
+
+```bash
+openspec update
+```
+
+Opción no interactiva: obtené la ruta del config global y editá el archivo.
+
+```bash
+openspec config path
+```
+
+Dejá `profile: "custom"` y agregá `verify` a `workflows`:
+
+```json
+{
+  "profile": "custom",
+  "workflows": [
+    "propose",
+    "explore",
+    "apply",
+    "update",
+    "sync",
+    "archive",
+    "verify"
+  ]
+}
+```
+
+Después:
+
+```bash
+openspec update
+```
+
+Verificación:
+
+```bash
+ls .opencode/commands | grep verify
+# opsx-verify.md
+```
+
+El comando aparece como `/opsx-verify`. Su descripción oficial:
+"Verify implementation matches change artifacts before archiving".
+
+### 7.6 Desinstalar
 
 OpenSpec no tiene desinstalador global. Borrá el CLI y la carpeta del
 proyecto:
@@ -829,6 +888,7 @@ Checklist funcional (todo debe pasar):
 (humano aprueba)
 /opsx-apply            → implementación tarea por tarea
 openspec validate <cambio>  → validar estructura y formato de escenarios
+/opsx-verify <cambio>  → contrastar implementación vs escenarios (opcional, ver 7.5)
 /opsx-sync             → fusionar delta specs en specs/ (opcional)
 /opsx-archive          → archivar el cambio y fusionar deltas
 ```
@@ -836,7 +896,9 @@ openspec validate <cambio>  → validar estructura y formato de escenarios
 Si usás OpenSpec 2.x, reemplazá los comandos por `/openspec-explore`,
 `/openspec-propose`, `/openspec-apply-change` y
 `/openspec-archive-change`. La verificación es
-`/openspec-verify-change`.
+`/openspec-verify-change`. En 1.x, `/opsx-verify` requiere habilitar el
+workflow (ver 7.5); sin eso, la única validación disponible es
+`openspec validate`.
 
 ### 10.3 Qué esperar
 
