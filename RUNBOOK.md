@@ -1,6 +1,6 @@
-# Runbook — Stack de ahorro de tokens
+# Stack de herramientas para mejorar el flujo de desarrollos de software
 
-Guía de instalación y configuración del stack presentado en la charla
+Runbook de instalación y configuración del stack presentado en la charla
 **"La IA Genera, el Desarrollador Responde"**: OpenCode como agente,
 Caveman, RTK, TokenSave y Headroom como capas de compresión, y OpenSpec
 como capa de especificación.
@@ -677,13 +677,19 @@ OpenSpec 1.x son `/opsx-propose`, `/opsx-apply`, `/opsx-archive`,
 
 ### 7.3 Flujo de trabajo
 
-| Paso | Comando 1.x | Comando 2.x | Qué produce |
+| Paso | Comando 1.x | Comando 2.x | Qué hace |
 |---|---|---|---|
-| Explorar | `/opsx-explore` | `/openspec-explore` | Análisis, sin cambios |
-| Proponer | `/opsx-propose <idea>` | `/openspec-propose <idea>` | `proposal.md`, `specs/`, `design.md`, `tasks.md` |
-| Aplicar | `/opsx-apply` | `/openspec-apply-change` | Implementación tarea por tarea |
-| Verificar | `/opsx-sync` / `openspec validate` | `/openspec-verify-change` | Contraste código vs escenarios |
-| Archivar | `/opsx-archive` | `/openspec-archive-change` | Delta fusionado en `openspec/specs/` |
+| Explorar | `/opsx-explore` | `/openspec-explore` | Analiza el código, sin modificarlo |
+| Proponer | `/opsx-propose <idea>` | `/openspec-propose <idea>` | Crea `proposal.md`, `specs/`, `design.md`, `tasks.md` |
+| Aplicar | `/opsx-apply` | `/openspec-apply-change` | Implementa las tareas del plan |
+| Verificar | `openspec validate <cambio>` (estructura) o `/opsx-verify` (contraste, perfil ampliado) | `/openspec-verify-change` (perfil ampliado) | Valida estructura, formato y contraste con escenarios |
+| Sincronizar specs | `/opsx-sync` | — (lo hace el archive) | Fusiona los delta specs en `openspec/specs/` sin archivar |
+| Archivar | `/opsx-archive` | `/openspec-archive-change` | Mueve el cambio a `changes/archive/` y fusiona deltas |
+
+`/opsx-sync` **no verifica**: solo sincroniza delta specs con las specs
+principales. `openspec validate` valida estructura y formato;
+`/opsx-verify` contrasta el código con los escenarios. La skill `verify`
+se habilita con `openspec config profile` + `openspec update`.
 
 Regla de oro: **ningún cambio de código sin `proposal` aprobado por un
 humano**. El agente propone, la persona decide.
@@ -822,9 +828,15 @@ Checklist funcional (todo debe pasar):
 /opsx-propose <idea>   → proposal + specs + design + tasks
 (humano aprueba)
 /opsx-apply            → implementación tarea por tarea
-/opsx-sync             → verificar contra escenarios
-/opsx-archive          → fusionar el delta en specs/
+openspec validate <cambio>  → validar estructura y formato de escenarios
+/opsx-sync             → fusionar delta specs en specs/ (opcional)
+/opsx-archive          → archivar el cambio y fusionar deltas
 ```
+
+Si usás OpenSpec 2.x, reemplazá los comandos por `/openspec-explore`,
+`/openspec-propose`, `/openspec-apply-change` y
+`/openspec-archive-change`. La verificación es
+`/openspec-verify-change`.
 
 ### 10.3 Qué esperar
 
@@ -907,7 +919,7 @@ verificación y la licencia.
 cd stack-tokens-runbook
 git init -b main
 git add .
-git commit -m "docs: runbook de instalación del stack de ahorro de tokens"
+git commit -m "docs: runbook del stack de herramientas para el flujo de desarrollo"
 ```
 
 Antes de commitear, revisá que no haya secretos:
@@ -948,7 +960,7 @@ gh repo create stack-tokens-runbook \
   --source=. \
   --remote=origin \
   --push \
-  --description "Runbook del stack de ahorro de tokens: OpenCode, Caveman, RTK, TokenSave, Headroom y OpenSpec"
+  --description "Stack de herramientas para mejorar el flujo de desarrollos de software: OpenCode, Caveman, RTK, TokenSave, Headroom y OpenSpec"
 ```
 
 Abrir el repositorio:
@@ -973,7 +985,7 @@ git push -u origin main
 
 En la web del repo: **About** (engranaje) y agregá:
 
-- Description: `Runbook del stack de ahorro de tokens para agentes de IA`.
+- Description: `Stack de herramientas para mejorar el flujo de desarrollos de software`.
 - Topics: `opencode`, `tokens`, `caveman`, `rtk`, `mcp`, `openspec`,
   `ai-agents`, `runbook`.
 

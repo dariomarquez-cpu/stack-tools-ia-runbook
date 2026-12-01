@@ -1,6 +1,6 @@
-# Stack de ahorro de tokens — Runbook
+# Stack de herramientas para mejorar el flujo de desarrollos de software
 
-Guía paso a paso para instalar y configurar el stack de la charla
+Runbook paso a paso para instalar y configurar el stack de la charla
 **"La IA Genera, el Desarrollador Responde"** (2026):
 
 | Capa | Herramienta |
