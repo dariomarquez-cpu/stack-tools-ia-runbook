@@ -1,4 +1,4 @@
-# Stack de herramientas para integrar la IA en al flujo de desarrollos de software
+# Stack de herramientas para integrar la IA en el flujo de desarrollos de software
 
 Runbook paso a paso para instalar y configurar el stack de la charla
 **"La IA Genera, el Desarrollador Responde"** (2026):

@@ -1,4 +1,4 @@
-# Stack de herramientas para integrar la IA en al flujo de desarrollos de software
+# Stack de herramientas para integrar la IA en el flujo de desarrollos de software
 
 Runbook de instalación y configuración del stack presentado en la charla
 **"La IA Genera, el Desarrollador Responde"**: OpenCode como agente,
@@ -1022,7 +1022,7 @@ gh repo create stack-tools-ia-runbook \
   --source=. \
   --remote=origin \
   --push \
-  --description "Stack de herramientas para integrar la IA en al flujo de desarrollos de software: OpenCode, Caveman, RTK, TokenSave, Headroom y OpenSpec"
+  --description "Stack de herramientas para integrar la IA en el flujo de desarrollos de software: OpenCode, Caveman, RTK, TokenSave, Headroom y OpenSpec"
 ```
 
 Abrir el repositorio:
@@ -1047,7 +1047,7 @@ git push -u origin main
 
 En la web del repo: **About** (engranaje) y agregá:
 
-- Description: `Stack de herramientas para integrar la IA en al flujo de desarrollos de software`.
+- Description: `Stack de herramientas para integrar la IA en el flujo de desarrollos de software`.
 - Topics: `opencode`, `tokens`, `caveman`, `rtk`, `mcp`, `openspec`,
   `ai-agents`, `runbook`.
 
