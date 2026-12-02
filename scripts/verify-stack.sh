@@ -93,7 +93,7 @@ if has_cmd rtk; then
   if rtk gain >/dev/null 2>&1; then
     ok "rtk gain responde"
   else
-    warn "rtk gain falló (¿instalaste Rust Type Kit por error?)"
+    warn "rtk gain falló (¿instalaste Rust Token Killer por error?)"
   fi
 fi
 if has_cmd headroom; then

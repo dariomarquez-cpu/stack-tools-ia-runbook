@@ -13,20 +13,40 @@ como capa de especificación.
 | Tiempo estimado | 25–40 minutos |
 | Nivel | Intermedio (manejo de terminal y variables de entorno) |
 
-Versiones probadas al escribir esta guía:
+Versiones probadas al escribir esta guía, y la última versión publicada
+al 2026-12-02:
 
-| Herramienta | Versión |
-|---|---|
-| OpenCode | 2.4.3 |
-| Caveman | 5.1.0 |
-| RTK | 1.0.1 |
-| codebase-memory-mcp (TokenSave) | 0.9.0 |
-| Headroom | 0.44.0 |
-| OpenSpec | 1.14.1 |
+| Herramienta | Probada | Última publicada |
+|---|---|---|
+| OpenCode | 2.4.3 | 2.4.3 (npm `@opencode/cli`) |
+| Caveman | 5.1.0 | 5.1.0 |
+| RTK | 1.0.1 | 1.3.0 |
+| codebase-memory-mcp (TokenSave) | 0.9.0 | 0.12.1 |
+| Headroom | 0.44.0 | 0.45.0 |
+| OpenSpec | 1.14.1 | 2.2.0 (1.x en la prueba) |
 
-> Los comandos cambian entre versiones. Si algo falla, revisá primero la
-> sección [Problemas comunes](#11-problemas-comunes) y después la
-> documentación oficial enlazada al final.
+> **Aviso:** esta es una guía de instalación, no una garantía. Puede tener
+> errores, comandos que cambiaron o pasos incompletos. Las herramientas se
+> actualizan seguido; verificá siempre la versión actual antes de instalar
+> y revisá la documentación oficial enlazada al final. Si algo falla, mirá
+> primero [Problemas comunes](#11-problemas-comunes).
+
+### Verificar versiones nuevas
+
+Antes de instalar, consultá la última versión de cada herramienta:
+
+```bash
+gh release view --repo sst/opencode --json tagName -q .tagName   # referencia de GitHub; OpenCode 2.x se instala con el script
+npm view @opencode/cli version                                   # OpenCode 2.x
+gh release view --repo JuliusBrussee/caveman --json tagName -q .tagName
+gh release view --repo rtk-ai/rtk --json tagName -q .tagName
+npm view codebase-memory-mcp version
+gh release view --repo headroomlabs-ai/headroom --json tagName -q .tagName
+npm view @fission-ai/openspec version                            # OpenSpec 2.x requiere Node 22.20+
+```
+
+Si una versión nueva cambió comandos o rutas, la sección correspondiente
+de esta guía puede estar desactualizada.
 
 ---
 
@@ -783,6 +803,10 @@ Después de todos los pasos, tu entorno debería verse así.
 
 ### 8.1 `~/.config/opencode/opencode.json` (MCP)
 
+Si tenés una entrada `codebase-memory-mcp` directamente bajo `mcp`, fuera
+de `servers`, es un residuo de OpenCode 1.x. Borrala y dejá solo la de
+`mcp.servers`.
+
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
@@ -978,7 +1002,7 @@ verificación y la licencia.
 ### 13.1 Preparar el repositorio local
 
 ```bash
-cd stack-tools-ia-runbook
+# Dentro de la carpeta con los archivos del runbook
 git init -b main
 git add .
 git commit -m "docs: runbook del stack de herramientas para el flujo de desarrollo"

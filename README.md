@@ -12,6 +12,12 @@ Runbook paso a paso para instalar y configurar el stack de la charla
 | Proxy y caché | Headroom |
 | Especificaciones | OpenSpec |
 
+> **Aviso:** esta es solo una guía de instalación. Puede contener errores o
+> pasos desactualizados. Las herramientas cambian seguido: antes de instalar,
+> revisá la última versión de cada una (ver sección "Verificar versiones
+> nuevas" del RUNBOOK). Las versiones probadas están en la tabla de la
+> sección inicial del RUNBOOK.
+
 ## Contenido
 
 - [`RUNBOOK.md`](RUNBOOK.md) — guía completa: requisitos, instalación,
