@@ -1,4 +1,4 @@
-# Stack de herramientas para mejorar el flujo de desarrollos de software
+# Stack de herramientas para integrar la IA en al flujo de desarrollos de software
 
 Runbook de instalación y configuración del stack presentado en la charla
 **"La IA Genera, el Desarrollador Responde"**: OpenCode como agente,
@@ -978,7 +978,7 @@ verificación y la licencia.
 ### 13.1 Preparar el repositorio local
 
 ```bash
-cd stack-tokens-runbook
+cd stack-tools-ia-runbook
 git init -b main
 git add .
 git commit -m "docs: runbook del stack de herramientas para el flujo de desarrollo"
@@ -1017,12 +1017,12 @@ código de un solo uso.
 Crear y subir en un solo paso:
 
 ```bash
-gh repo create stack-tokens-runbook \
+gh repo create stack-tools-ia-runbook \
   --public \
   --source=. \
   --remote=origin \
   --push \
-  --description "Stack de herramientas para mejorar el flujo de desarrollos de software: OpenCode, Caveman, RTK, TokenSave, Headroom y OpenSpec"
+  --description "Stack de herramientas para integrar la IA en al flujo de desarrollos de software: OpenCode, Caveman, RTK, TokenSave, Headroom y OpenSpec"
 ```
 
 Abrir el repositorio:
@@ -1034,12 +1034,12 @@ gh repo view --web
 ### 13.3 Alternativa sin GitHub CLI
 
 1. Entrá a <https://github.com/new>.
-2. Nombre: `stack-tokens-runbook`. Visibilidad: **Public**.
+2. Nombre: `stack-tools-ia-runbook`. Visibilidad: **Public**.
 3. No marques "Add a README" (ya existe localmente).
 4. Copiá los comandos que muestra GitHub:
 
 ```bash
-git remote add origin https://github.com/TU_USUARIO/stack-tokens-runbook.git
+git remote add origin https://github.com/dariomarquez-cpu/stack-tools-ia-runbook.git
 git push -u origin main
 ```
 
@@ -1047,7 +1047,7 @@ git push -u origin main
 
 En la web del repo: **About** (engranaje) y agregá:
 
-- Description: `Stack de herramientas para mejorar el flujo de desarrollos de software`.
+- Description: `Stack de herramientas para integrar la IA en al flujo de desarrollos de software`.
 - Topics: `opencode`, `tokens`, `caveman`, `rtk`, `mcp`, `openspec`,
   `ai-agents`, `runbook`.
 

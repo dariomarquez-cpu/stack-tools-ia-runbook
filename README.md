@@ -1,4 +1,4 @@
-# Stack de herramientas para mejorar el flujo de desarrollos de software
+# Stack de herramientas para integrar la IA en al flujo de desarrollos de software
 
 Runbook paso a paso para instalar y configurar el stack de la charla
 **"La IA Genera, el Desarrollador Responde"** (2026):
@@ -23,8 +23,8 @@ Runbook paso a paso para instalar y configurar el stack de la charla
 ## Inicio rápido
 
 ```bash
-git clone https://github.com/TU_USUARIO/stack-tokens-runbook.git
-cd stack-tokens-runbook
+git clone https://github.com/dariomarquez-cpu/stack-tools-ia-runbook.git
+cd stack-tools-ia-runbook
 less RUNBOOK.md
 bash scripts/verify-stack.sh
 ```
