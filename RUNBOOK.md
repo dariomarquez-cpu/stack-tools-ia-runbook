@@ -944,7 +944,7 @@ build ahorran más; conversación corta ahorra menos.
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| `rtk gain` falla pero `rtk --version` anda | Instalaste Rust Type Kit | `cargo uninstall rtk` y reinstalar desde `rtk-ai/rtk` |
+| `rtk gain` falla pero `rtk --version` anda | Instalaste Rust Token Killer por error o otro proyecto `rtk` | `cargo uninstall rtk` y reinstalar desde `rtk-ai/rtk` |
 | `401 Incorrect API key` con Headroom y DeepSeek | Proveedor OpenAI-compatible sin upstream | `headroom wrap opencode --openai-api-url https://api.deepseek.com/v1` |
 | OpenCode no ve los MCP | Config en formato 1.x sobre 2.x, o MCP no reiniciado | Usar `mcp.servers`, reiniciar OpenCode |
 | `search_graph` no existe | Servidor MCP no registrado | `codebase-memory-mcp install` y reiniciar |
